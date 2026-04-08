@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmar Adopción - {{ dog.name }}</title>
+    <style>
+        /* Estilos Generales */
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #2c3e50;
+        }
+
+        /* Tarjeta Blanca Central */
+        .card-formulario {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Encabezado con info del perro */
+        .header-dog {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 2px solid #6dd5ed;
+        }
+
+        .header-dog h1 { font-size: 24px; margin: 10px 0 5px; color: #2c3e50; }
+        .dog-name { color: #2193b0; font-weight: bold; font-size: 18px; }
+
+        /* Estilo de los Campos (Inputs) */
+        .form-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            margin-left: 5px;
+            color: #34495e;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #edf2f7;
+            border-radius: 12px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #fdfdfd;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2193b0;
+            background: white;
+            box-shadow: 0 0 10px rgba(33,147,176,0.1);
+        }
+
+        /* Botón de Confirmación con el estilo del catálogo */
+        .btn-enviar {
+            background: linear-gradient(135deg, #6dd5ed, #2193b0);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(33,147,176,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-enviar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(33,147,176,0.4);
+            filter: brightness(1.05);
+        }
+
+        .btn-enviar:active { transform: scale(0.97); }
+
+        .link-volver {
+            display: block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #95a5a6;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        
+        .link-volver:hover { color: #e74c3c; }
+    </style>
+</head>
+<body>
+
+    <div class="card-formulario">
+        <div class="header-dog">
+            <span style="font-size: 45px;">🏠</span>
+            <h1>¡Casi listo!</h1>
+            <div class="dog-name">Adoptando a {{ dog.name }}</div>
+            <div style="font-size: 13px; color: #7f8c8d; margin-top: 5px;">
+                {{ dog.breed }} • {{ dog.age }} años
+            </div>
+        </div>
+
+        <form action="{{ url_for('procesar_adopcion') }}" method="POST">
+            <input type="hidden" name="dog_id" value="{{ dog.id }}">
+
+            <div class="form-group">
+                <label>Tu Nombre</label>
+                <input type="text" name="name" placeholder="Escribe tu nombre" required>
+            </div>
+
+            <div class="form-group">
+                <label>Tu Apellido</label>
+                <input type="text" name="lastname" placeholder="Escribe tu apellido" required>
+            </div>
+
+            <div class="form-group">
+                <label>Número de Cédula / ID</label>
+                <input type="text" name="id_card" placeholder="Documento de identidad" required>
+            </div>
+
+            <div class="form-group">
+                <label>Dirección de Residencia</label>
+                <input type="text" name="address" placeholder="¿Dónde vivirá el perrito?" required>
+            </div>
+
+            <button type="submit" class="btn-enviar">Confirmar Adopción ❤️</button>
+        </form>
+
+        <a href="/" class="link-volver">← Cancelar y volver al catálogo</a>
+    </div>
+
+</body>
+</html>

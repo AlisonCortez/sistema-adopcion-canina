@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>Finales Felices</title></head>
+<body>
+    <h1>Historial de Adopciones</h1>
+    <table border="1">
+        <tr>
+            <th>Adoptante</th>
+            <th>Perrito</th>
+            <th>Fecha</th>
+        </tr>
+        {% for registro in adopciones %}
+        <tr>
+            <td>{{ registro[0] }}</td>
+            <td>{{ registro[1] }}</td>
+            <td>{{ registro[2] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="/">Volver al catálogo</a>
+</body>
+</html>
